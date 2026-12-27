@@ -100,7 +100,10 @@ the trade tab and sees thousands of listings.
 
 ## Rate limits (read from the response headers on 2026-12-21)
 
-- Search: 8 per 10 s, 15 per 60 s, 60 per 300 s; account: 3 per 5 s.
+- **Paste `tools/trade/request_limiter.js` into the tab first.** It sends one search per 15 s and one item
+  request per 4 s, and it stops before the limit of the site.
+- Search: 8 per 10 s, 15 per 60 s, 60 per 300 s, 600 per 3 h; account: 3 per 5 s. **On 2026-12-27 the site
+  locked the search for 30 minutes after 31 searches in 300 s**, so do not use these numbers as a target.
 - Item details (`fetch`): 12 per 4 s, 16 per 12 s, **100 per 300 s (then 300 s lockout)**, 1000 per 3 h.
 - Keep at least 1.5 s between requests and at most 70 detail requests in 5 minutes
   (`trade_helpers.js` enforces both). Plan the classes first, then spend the budget.

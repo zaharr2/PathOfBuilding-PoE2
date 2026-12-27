@@ -21,7 +21,7 @@
 // class with "more Spell Damage" and "Decay" was searched: the real listings started at 3 divine.
 //
 // Rules: the account name stays in a variable of the page and is never returned. One search per 6 s
-// (the site allows 60 searches per 300 s). A job stops on the first rate-limit answer.
+// (paste tools/trade/request_limiter.js first: it keeps the tab under 20 searches per 300 s). A job stops on the first rate-limit answer.
 // A search with the account filter returns 50 ids at most, so a bigger tab is read class by class.
 (() => {
   const LEAGUE = 'Conquerors%20of%20Wraeclast';
